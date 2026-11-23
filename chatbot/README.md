@@ -66,6 +66,7 @@ A single `fetch(request, env, ctx)` handler serving one route: `POST /chat`. Req
 |---|---|
 | CORS origin check against `ALLOWED_ORIGINS` | `403 origin_not_allowed` |
 | Secrets present (`CBORG_API_KEY`, `TURNSTILE_SECRET`, `SESSION_SECRET`) | `500 server_misconfigured` |
+| Access service token is both-or-neither (`CF_ACCESS_CLIENT_ID`, `CF_ACCESS_CLIENT_SECRET`) | `500 server_misconfigured` |
 | Limiter bindings present — **fails closed** | `503 limiter_unavailable` |
 | Global rate limit via `GLOBAL_LIMITER` | `503 at_capacity` + `Retry-After: 60` |
 | Per-IP rate limit via `RATE_LIMITER` binding | `429 rate_limited` + `Retry-After: 60` |
@@ -130,6 +131,8 @@ Each run makes at most `INDEX_SUBREQUEST_BUDGET` outbound requests (the Workers 
 ### CBORG
 
 LBNL's OpenAI-compatible gateway. The Worker calls `${CBORG_BASE_URL}/chat/completions` with `stream: true` and a `Bearer` token. Because the API is OpenAI-shaped, the response is standard SSE with text deltas at `choices[0].delta.content`.
+
+**Reaching CBORG through a tunnel.** In production `CBORG_BASE_URL` can point at a named Cloudflare Tunnel hostname instead of CBORG itself. That hostname must be protected by a Cloudflare Access application whose only policy has action **Service Auth** and includes one service token; the Worker sends that token as `CF-Access-Client-Id` / `CF-Access-Client-Secret` on every CBORG call ([`worker/src/cborg.js`](worker/src/cborg.js)), set with `wrangler secret put CF_ACCESS_CLIENT_ID` and `wrangler secret put CF_ACCESS_CLIENT_SECRET`. Both fetches use `redirect: "manual"`, so a misconfigured policy (Allow instead of Service Auth, which redirects to a login page) fails as an upstream error rather than streaming HTML to the reader. Service tokens expire: note the date and rotate before it.
 
 Two operational gotchas:
 - **Model IDs change.** `wrangler.toml` currently pins `lbl/cborg-coder-fast`; confirm against the CBORG docs before deploying.

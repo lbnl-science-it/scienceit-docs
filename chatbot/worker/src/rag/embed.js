@@ -6,6 +6,8 @@
  * queries as "search_query: ...". Both sides must use the same model, which is
  * why the index records the model it was built with.
  */
+import { cborgHeaders } from "../cborg.js";
+
 export const DEFAULT_EMBED_MODEL = "lbl/nomic-embed-text";
 
 const PREFIX = { document: "search_document: ", query: "search_query: " };
@@ -18,10 +20,8 @@ export async function embed(env, texts, kind, { timeoutMs = 10000, model } = {})
   const baseUrl = (env.CBORG_BASE_URL || "https://api.cborg.lbl.gov").replace(/\/+$/, "");
   const res = await fetch(`${baseUrl}/embeddings`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${env.CBORG_API_KEY}`,
-    },
+    headers: cborgHeaders(env),
+    redirect: "manual", // an Access login redirect is a failure, not a response
     body: JSON.stringify({
       model: model || env.EMBED_MODEL || DEFAULT_EMBED_MODEL,
       input: texts.map((t) => PREFIX[kind] + t),

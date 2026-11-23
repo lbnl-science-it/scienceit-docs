@@ -17,6 +17,7 @@
  *  - A `scheduled(event, env, ctx)` export runs on the cron in wrangler.toml;
  *    here it keeps the retrieval index in sync with the published docs.
  */
+import { accessConfigError, cborgHeaders } from "./cborg.js";
 import { runIndexer } from "./rag/indexer.js";
 import { retrieve } from "./rag/retrieve.js";
 import { loadIndex } from "./rag/store.js";
@@ -458,6 +459,11 @@ export default {
         return jsonError(500, "server_misconfigured", "The chat service is not configured.", cors);
       }
     }
+    const missingAccess = accessConfigError(env);
+    if (missingAccess) {
+      console.error(`${missingAccess} is not set. Set both Access service-token secrets, or neither.`);
+      return jsonError(500, "server_misconfigured", "The chat service is not configured.", cors);
+    }
 
     // Every per-client control below keys off the caller's address: the per-IP
     // limit, the Turnstile check and the session binding. If Cloudflare did not
@@ -597,11 +603,11 @@ export default {
     try {
       upstream = await fetch(`${baseUrl}/chat/completions`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          // The secret is attached here, on the server only.
-          Authorization: `Bearer ${env.CBORG_API_KEY}`,
-        },
+        headers: cborgHeaders(env),
+        // A 302 here means Access wants an interactive login (policy set to
+        // Allow instead of Service Auth). Following it would stream a login
+        // page to the reader as if it were a reply; fail it as an error instead.
+        redirect: "manual",
         body: JSON.stringify({
           model: env.CBORG_MODEL || DEFAULTS.CBORG_MODEL,
           stream: true, // ask for Server-Sent Events

@@ -11,3 +11,10 @@ TURNSTILE_SECRET=1x0000000000000000000000000000000AA
 #   openssl rand -base64 32
 # Rotating it invalidates every live session, and readers simply re-verify.
 SESSION_SECRET=local-dev-only-not-a-real-secret
+
+# Cloudflare Access service token for the named tunnel in front of CBorg.
+# Leave both unset locally (CBORG_BASE_URL then points at CBorg directly).
+# In production set both: `wrangler secret put CF_ACCESS_CLIENT_ID` and
+# `wrangler secret put CF_ACCESS_CLIENT_SECRET`. Setting only one is refused.
+# CF_ACCESS_CLIENT_ID=
+# CF_ACCESS_CLIENT_SECRET=

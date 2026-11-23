@@ -16,6 +16,7 @@
  * full rebuild may take a few runs on Free and one on Paid.
  */
 import { parseLlmsTxt, chunkPage, chunkDocument } from "./chunk.js";
+import { accessConfigError } from "../cborg.js";
 import { embed, DEFAULT_EMBED_MODEL } from "./embed.js";
 import { KEYS, f32ToB64, b64ToF32 } from "./store.js";
 import { sha256Hex, sanitizeCorpus } from "./text.js";
@@ -29,6 +30,10 @@ export async function runIndexer(env) {
   const kv = env.RAG_INDEX;
   if (!kv) throw new Error("RAG_INDEX KV binding is missing");
   if (!env.LLMS_FULL_URL) throw new Error("LLMS_FULL_URL is not configured");
+  // Checked up front so a half-set token fails before the run spends its
+  // subrequest budget fetching and chunking pages it then cannot embed.
+  const missingAccess = accessConfigError(env);
+  if (missingAccess) throw new Error(`${missingAccess} is not set`);
   const budget = Number(env.INDEX_SUBREQUEST_BUDGET) > 0 ? Number(env.INDEX_SUBREQUEST_BUDGET) : 45;
   const model = env.EMBED_MODEL || DEFAULT_EMBED_MODEL;
   const llmsTxtUrl = env.LLMS_TXT_URL || env.LLMS_FULL_URL.replace(/llms-full\.txt$/, "llms.txt");
