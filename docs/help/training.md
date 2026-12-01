@@ -6,6 +6,9 @@ Click [here](https://it.lbl.gov/service/scienceit/training-and-workshops/){:targ
 ### **Upcoming Trainings**
 ScienceIT team is regulary organizing the AI related or HPC trainings for lab users which are posted here.
 
+### **Recent Trainings**
+HPCS team provides training in the beginning of the year and in fall to introduce new users to the basics of HPC at Lawrencium.  
+
 !!! note "**Meet Berkelium: A Flexible New Kubernetes-based Platform for Modern Science**"
 
     ScienceIT has launched a new pilot called [Berkelium](https://berkelium.scs.lbl.gov/), Berkeley Lab’s new Kubernetes cluster for building, testing, automating, and sharing scientific work. Researchers can learn how to get started during an upcoming training session. 
@@ -14,11 +17,7 @@ ScienceIT team is regulary organizing the AI related or HPC trainings for lab us
     
     **Time**: 1:00 - 2:00 PM
 
-    **Links**: [Register here](https://forms.gle/wfcxjbG6NjxRkZ19A).    
-
-
-### **Recent Trainings**
-HPCS team provides training in the beginning of the year and in fall to introduce new users to the basics of HPC at Lawrencium.  
+    **Links**: [Recording](https://drive.google.com/file/d/1RbZJYRSdyq2O3AltrDai4vgpVOyUVYXh/view), [GitHub Repository](https://github.com/lbnl-science-it/berkelium-training-nov-26), [Training Slides](https://docs.google.com/presentation/d/1tZ7LpzrYqVkvE60gu1CXxyLlma45l3mU/edit?usp=sharing&ouid=111893068665539809418&rtpof=true&sd=true).  
 
 !!! note "**Secure Coding in the Age of AI**"
 
