@@ -10,7 +10,7 @@ title: Lawrencium Status and Announcements
 
 The current status of each Lawrencium component is published on an external status dashboard, which also shows component uptime over recent days and any active incidents or scheduled maintenance.
 
-[View the Lawrencium Status Dashboard](https://lbl-science-it-lrc-demo.statuspage.io/){ .md-button .md-button--primary target="_blank" }
+[View the Lawrencium Status Dashboard](https://lawrencium.statuspage.io/){ .md-button .md-button--primary target="_blank" }
 
 To get notified when an incident is opened, updated, or resolved, or when maintenance is scheduled, use the **Subscribe to Updates** button on the dashboard's home page. Broader service announcements are also posted on the [HPC Service Announcements](https://it.lbl.gov/service/scienceit/high-performance-computing/status/){:target="_blank"} {{ ext }} page.
 
