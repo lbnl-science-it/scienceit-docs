@@ -1024,6 +1024,10 @@ https://github.com/lbnl-science-it/scienceit-docs/tree/main/skills
 
 # Using Claude Science with Lawrencium
 
+Claude Science is moving into Claude
+
+Anthropic is moving Claude Science from the standalone Claude Science desktop app into Claude. The standalone app is no longer offered for download, and it keeps working only until **December 16, 2026** (**January 8, 2027** for Enterprise plans). To keep your existing work, add it to Claude at [claude.ai/move-claude-science](https://claude.ai/move-claude-science) before you uninstall the app or delete its data folder. See [Get started](https://claude.com/docs/claude-science/get-started) and the [Migration FAQ](https://claude.com/docs/claude-science/migration-faq) for details. The setup steps on this page describe the standalone app.
+
 [Claude Science](https://claude.com/docs/claude-science/overview) is a desktop application from Anthropic that pairs Claude with an analysis environment on your own computer. You describe a research task in plain language, and Claude writes and runs Python, R, or shell code, reads the folders you grant it access to, and saves results as versioned artifacts with a provenance record.
 
 Through its **Remote compute clusters** feature, Claude Science can also run jobs on a Slurm cluster that you reach over SSH. This page explains how to add Lawrencium as a remote compute cluster so that Claude can submit Slurm jobs to the Lawrencium and Einsteinium clusters on your behalf.
